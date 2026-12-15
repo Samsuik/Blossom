@@ -1,4 +1,4 @@
-From 88fae36cb7fc56e978f1969e58ffe2dbf7d5553b Mon Sep 17 00:00:00 2001
+From 812e4dd0685208885004377fe4dfb2e8a9759f17 Mon Sep 17 00:00:00 2001
 From: Samsuik <40902469+Samsuik@users.noreply.github.com>
 Date: Sat, 8 Jul 2023 21:49:22 +0100
 Subject: [PATCH] Configure Durable Blocks
@@ -39,7 +39,7 @@ index 90bc0936d..c52ce9f9d 100644
 +
  }
 diff --git a/src/main/java/me/samsuik/blossom/configuration/BlossomWorldConfig.java b/src/main/java/me/samsuik/blossom/configuration/BlossomWorldConfig.java
-index 3eed71998..9d7b44423 100644
+index 3eed71998..6fd6dd040 100644
 --- a/src/main/java/me/samsuik/blossom/configuration/BlossomWorldConfig.java
 +++ b/src/main/java/me/samsuik/blossom/configuration/BlossomWorldConfig.java
 @@ -1,8 +1,11 @@
@@ -54,7 +54,7 @@ index 3eed71998..9d7b44423 100644
  import org.bukkit.configuration.file.YamlConfiguration;
  
  public final class BlossomWorldConfig {
-@@ -62,4 +65,45 @@ public final class BlossomWorldConfig {
+@@ -62,4 +65,49 @@ public final class BlossomWorldConfig {
          this.remove("dusk-berry");
      }
  
@@ -75,12 +75,16 @@ index 3eed71998..9d7b44423 100644
 +        }
 +
 +        this.durabilityMap = new java.util.HashMap<>();
-+        if (!this.config.contains("explosions.durability.obsidian")) {
++        if (!this.config.contains("explosions.durability.__defaults__")) {
 +            this.defaultDura("obsidian", 5, net.minecraft.server.Blocks.STONE.getBlastResistance());
 +            this.defaultDura("enchanting_table", 0, net.minecraft.server.Blocks.STONE.getBlastResistance());
 +            this.defaultDura("ender_chest", 0, net.minecraft.server.Blocks.STONE.getBlastResistance());
 +            this.defaultDura("anvil", 0, net.minecraft.server.Blocks.STONE.getBlastResistance());
 +        }
++
++        // Since `explosions.durability` isn't a true map, we have to store whether the defaults
++        // have been generated as a value in the config.
++        this.config.addDefault("explosions.durability.__defaults__", true);
 +
 +        final ConfigurationSection section = this.config.getConfigurationSection("explosions.durability");
 +        for (final String name : section.getValues(false).keySet()) {
