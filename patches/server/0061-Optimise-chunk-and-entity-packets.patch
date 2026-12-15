@@ -1,11 +1,11 @@
-From 334388f995015ba18e8b0d56b6ee24137eefb17b Mon Sep 17 00:00:00 2001
+From 081dde8ffcc6dd8851a41fd4f9b1ac46558d522c Mon Sep 17 00:00:00 2001
 From: Samsuik <kfian294ma4@gmail.com>
 Date: Sat, 26 Sep 2026 14:48:46 +0100
 Subject: [PATCH] Optimise chunk and entity packets
 
 
 diff --git a/src/main/java/net/minecraft/server/EntityPlayer.java b/src/main/java/net/minecraft/server/EntityPlayer.java
-index 26b7a8d5f..ae26e2723 100644
+index 26b7a8d5f..3463e37cd 100644
 --- a/src/main/java/net/minecraft/server/EntityPlayer.java
 +++ b/src/main/java/net/minecraft/server/EntityPlayer.java
 @@ -33,7 +33,7 @@ public class EntityPlayer extends EntityHuman implements ICrafting {
@@ -69,14 +69,14 @@ index 26b7a8d5f..ae26e2723 100644
 -                            arraylist1.addAll(chunk.tileEntities.values()); // CraftBukkit - Get tile entities directly from the chunk instead of the world
 -                            iterator1.remove();
 -                        }
-+            final int maxBulkChunks = this.world.spigotConfig.maxBulkChunk;
++            final int maxBulkChunks = MathHelper.clamp(this.world.spigotConfig.maxBulkChunk, 1, 10);
 +            final int expectedCount = Math.min(maxBulkChunks, this.chunkCoordIntPairQueue.size());
 +
 +            final List<Chunk> chunksToSend = new ArrayList<>(expectedCount);
 +            final List<ChunkCoordIntPair> chunkCoordIntPairQueue = this.chunkCoordIntPairQueue;
 +
 +            for (int index = 0; index < chunkCoordIntPairQueue.size(); index++) {
-+                if (chunksToSend.size() > maxBulkChunks) {
++                if (chunksToSend.size() >= maxBulkChunks) {
 +                    break;
 +                }
 +
