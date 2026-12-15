@@ -1,4 +1,4 @@
-From 76e0be9e40c7cd6c0cb275ca4d4c333624431400 Mon Sep 17 00:00:00 2001
+From 88fae36cb7fc56e978f1969e58ffe2dbf7d5553b Mon Sep 17 00:00:00 2001
 From: Samsuik <40902469+Samsuik@users.noreply.github.com>
 Date: Sat, 8 Jul 2023 21:49:22 +0100
 Subject: [PATCH] Configure Durable Blocks
@@ -102,14 +102,15 @@ index 3eed71998..9d7b44423 100644
  }
 diff --git a/src/main/java/me/samsuik/blossom/explosions/durability/DurableManager.java b/src/main/java/me/samsuik/blossom/explosions/durability/DurableManager.java
 new file mode 100644
-index 000000000..aa1819e37
+index 000000000..811d662ae
 --- /dev/null
 +++ b/src/main/java/me/samsuik/blossom/explosions/durability/DurableManager.java
-@@ -0,0 +1,125 @@
+@@ -0,0 +1,134 @@
 +package me.samsuik.blossom.explosions.durability;
 +
 +import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 +import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
++import me.samsuik.blossom.configuration.BlossomConfig;
 +import me.samsuik.blossom.events.durability.BlockDurabilityEvent;
 +import net.minecraft.server.Block;
 +import net.minecraft.server.BlockPosition;
@@ -130,17 +131,25 @@ index 000000000..aa1819e37
 +        this.world = world;
 +    }
 +
++    private static boolean canDamage(final boolean isTnt) {
++        return isTnt || !BlossomConfig.requireTNTToBlowUpDurableBlocks;
++    }
++
 +    public boolean damage(Block block, BlockPosition position, boolean tnt) {
 +        if (world.blossomConfig.durabilityMap.containsKey(block)) {
 +            DurableBlock durable = getDurableBlock(block, position.getX(), position.getY(), position.getZ());
-+            return durable.getDurability() <= 0 || (tnt || !me.samsuik.blossom.configuration.BlossomConfig.requireTNTToBlowUpDurableBlocks) && durable.damage();
++            if (durable.getDurability() <= 0 || canDamage(tnt) && durable.damage()) {
++                this.posToDurableMap.remove(position.asLong());
++            } else {
++                return false;
++            }
 +        }
 +
 +        return true;
 +    }
 +
 +    public float getResistance(Block block, int x, int y, int z, boolean tnt) {
-+        if (world.blossomConfig.durabilityMap.containsKey(block) && (tnt || !me.samsuik.blossom.configuration.BlossomConfig.requireTNTToBlowUpDurableBlocks)) {
++        if (world.blossomConfig.durabilityMap.containsKey(block) && canDamage(tnt)) {
 +            return getDurableBlock(block, x, y, z).getResistance();
 +        }
 +
@@ -232,7 +241,7 @@ index 000000000..aa1819e37
 +    }
 +}
 diff --git a/src/main/java/net/minecraft/server/Block.java b/src/main/java/net/minecraft/server/Block.java
-index b66e47237..9d484c26e 100644
+index 4e56274aa..22aa06032 100644
 --- a/src/main/java/net/minecraft/server/Block.java
 +++ b/src/main/java/net/minecraft/server/Block.java
 @@ -61,7 +61,7 @@ public class Block {
@@ -337,7 +346,7 @@ index 953f5b62b..4a3b053a0 100644
  
              // this.i[i][this.ticks % 100] = System.nanoTime() - j; // CraftBukkit
 diff --git a/src/main/java/net/minecraft/server/World.java b/src/main/java/net/minecraft/server/World.java
-index 7ebb4de49..ffd388e82 100644
+index e7f1f863b..06efa3a96 100644
 --- a/src/main/java/net/minecraft/server/World.java
 +++ b/src/main/java/net/minecraft/server/World.java
 @@ -173,6 +173,7 @@ public abstract class World implements IBlockAccess {
@@ -349,5 +358,5 @@ index 7ebb4de49..ffd388e82 100644
      protected World(IDataManager idatamanager, WorldData worlddata, WorldProvider worldprovider, MethodProfiler methodprofiler, boolean flag, ChunkGenerator gen, org.bukkit.World.Environment env) {
          this.spigotConfig = new org.spigotmc.SpigotWorldConfig( worlddata.getName() ); // Spigot
 -- 
-2.50.1 (Apple Git-155)
+2.54.0 (Apple Git-157)
 
