@@ -1,14 +1,14 @@
-From c6bcf25a9c360d0ee0105154869fbcdc187b2fd7 Mon Sep 17 00:00:00 2001
+From c0ea8dc081b6343e13388041a85a35e18a4dae32 Mon Sep 17 00:00:00 2001
 From: Samsuik <40902469+Samsuik@users.noreply.github.com>
 Date: Sun, 9 Jul 2023 23:54:44 +0100
 Subject: [PATCH] Configure Player Knockback
 
 
 diff --git a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-index c52ce9f9d..e3f20cb6e 100644
+index 14cf1add5..18939ae96 100644
 --- a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
 +++ b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-@@ -416,4 +416,48 @@ public final class BlossomConfig {
+@@ -418,4 +418,48 @@ public final class BlossomConfig {
          durabilityMessage = getString("explosions.durability.message", "&7(&eB&7) &fThis block has &7%remaining% &fof &7%max% &fdurability");
      }
  
@@ -193,5 +193,5 @@ index 2991bbcbe..6130b5e5d 100644
  
          }
 -- 
-2.50.1 (Apple Git-155)
+2.54.0 (Apple Git-157)
 

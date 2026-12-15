@@ -1,4 +1,4 @@
-From 06204f4354873ee7c63bf54904d5f485702be8df Mon Sep 17 00:00:00 2001
+From 9d2310186f71739d8d675488da3f24891686ed49 Mon Sep 17 00:00:00 2001
 From: Samsuik <40902469+Samsuik@users.noreply.github.com>
 Date: Tue, 18 Jul 2023 15:54:26 +0100
 Subject: [PATCH] Fix player movement issues
@@ -16,10 +16,10 @@ Clients can clip up to 0.0625 inside a block causing moved wrongly check to fail
 TacoSpigots east west patch affects player movement causing a desync
 
 diff --git a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-index fd07f490d..81d3b9838 100644
+index 45ff88fd5..7c55ed933 100644
 --- a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
 +++ b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-@@ -524,4 +524,11 @@ public final class BlossomConfig {
+@@ -526,4 +526,11 @@ public final class BlossomConfig {
          chunkUnloadDelay = getInt("chunk.chunk-unload-delay", defaultDelay) / 50;
      }
  
@@ -87,5 +87,5 @@ index d3583dce0..b0d69085f 100644
                              return;
                          }
 -- 
-2.50.1 (Apple Git-155)
+2.54.0 (Apple Git-157)
 

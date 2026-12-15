@@ -1,11 +1,11 @@
-From 812e4dd0685208885004377fe4dfb2e8a9759f17 Mon Sep 17 00:00:00 2001
+From af68ecd8a154a100c3fd7e64141ed1f0ed361434 Mon Sep 17 00:00:00 2001
 From: Samsuik <40902469+Samsuik@users.noreply.github.com>
 Date: Sat, 8 Jul 2023 21:49:22 +0100
 Subject: [PATCH] Configure Durable Blocks
 
 
 diff --git a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-index 90bc0936d..c52ce9f9d 100644
+index 90bc0936d..14cf1add5 100644
 --- a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
 +++ b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
 @@ -26,7 +26,7 @@ public final class BlossomConfig {
@@ -26,14 +26,16 @@ index 90bc0936d..c52ce9f9d 100644
          set("config-version", 4);
          readConfig(BlossomConfig.class, null);
      }
-@@ -409,4 +409,11 @@ public final class BlossomConfig {
+@@ -409,4 +409,13 @@ public final class BlossomConfig {
          projectileTimeout = getInt("projectiles.time-out", 1200);
      }
  
 +    public static boolean requireTNTToBlowUpDurableBlocks;
++    public static boolean durabilityMessageEnabled;
 +    public static String durabilityMessage;
 +    private static void BlockDurability() {
 +        requireTNTToBlowUpDurableBlocks = getBoolean("explosions.durability.require-tnt-to-blow-up-durable-blocks", true);
++        durabilityMessageEnabled = getBoolean("explosions.durability.show-durability-with-potato", true);
 +        durabilityMessage = getString("explosions.durability.message", "&7(&eB&7) &fThis block has &7%remaining% &fof &7%max% &fdurability");
 +    }
 +
@@ -295,7 +297,7 @@ index 015b9486c..73248ebea 100644
  
                  if (block.getMaterial() != Material.AIR) {
 diff --git a/src/main/java/net/minecraft/server/ItemSeedFood.java b/src/main/java/net/minecraft/server/ItemSeedFood.java
-index 3229add95..88ff6b0f3 100644
+index 3229add95..7e5038b73 100644
 --- a/src/main/java/net/minecraft/server/ItemSeedFood.java
 +++ b/src/main/java/net/minecraft/server/ItemSeedFood.java
 @@ -1,5 +1,7 @@
@@ -311,7 +313,7 @@ index 3229add95..88ff6b0f3 100644
  
      public boolean interactWith(ItemStack itemstack, EntityHuman entityhuman, World world, BlockPosition blockposition, EnumDirection enumdirection, float f, float f1, float f2) {
 +        // Blossom start
-+        if (itemstack.getItem() == Items.POTATO) {
++        if (itemstack.getItem() == Items.POTATO && me.samsuik.blossom.configuration.BlossomConfig.durabilityMessageEnabled) {
 +            final Block block = world.getType(blockposition).getBlock();
 +            final java.util.Map.Entry<Integer, Double> durableBlockDefaults = world.blossomConfig.durabilityMap.get(block);
 +            if (durableBlockDefaults != null) {

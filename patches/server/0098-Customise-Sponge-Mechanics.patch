@@ -1,14 +1,14 @@
-From c546302c870f26dd8d359a15d3f772c2bab402ff Mon Sep 17 00:00:00 2001
+From 5bbce05c0cd1a63b107e0b16f1e26ae2a9c964d8 Mon Sep 17 00:00:00 2001
 From: Samsuik <40902469+Samsuik@users.noreply.github.com>
 Date: Tue, 24 Oct 2023 15:04:04 +0100
 Subject: [PATCH] Customise Sponge Mechanics
 
 
 diff --git a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-index 0abcf1945..dc8af9888 100644
+index f80c7b25a..ad6059637 100644
 --- a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
 +++ b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-@@ -564,4 +564,11 @@ public final class BlossomConfig {
+@@ -566,4 +566,11 @@ public final class BlossomConfig {
          throttlePlacement = getBoolean("player.throttle-block-placement", false);
      }
  
@@ -113,5 +113,5 @@ index de7714ea5..cb9d98250 100644
              world.setTypeAndData(blockposition, iblockdata.set(BlockSponge.WET, Boolean.valueOf(true)), 2);
              world.triggerEffect(2001, blockposition, Block.getId(Blocks.WATER));
 -- 
-2.50.1 (Apple Git-155)
+2.54.0 (Apple Git-157)
 

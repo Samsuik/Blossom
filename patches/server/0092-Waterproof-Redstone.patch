@@ -1,14 +1,14 @@
-From f485d1780e4ff8bfc85585b95b3e3db1587733ec Mon Sep 17 00:00:00 2001
+From 50de8e2cac11b1459696536216b52715c5d6505c Mon Sep 17 00:00:00 2001
 From: Samsuik <40902469+Samsuik@users.noreply.github.com>
 Date: Tue, 18 Jul 2023 20:20:39 +0100
 Subject: [PATCH] Waterproof Redstone
 
 
 diff --git a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-index 9fc4f33ea..a9c1c9cc6 100644
+index 173a28652..ccf522119 100644
 --- a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
 +++ b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-@@ -540,4 +540,9 @@ public final class BlossomConfig {
+@@ -542,4 +542,9 @@ public final class BlossomConfig {
          lavaObsidianGeneration = getBoolean("fluids.lava.create-obsidian", true);
      }
  
@@ -35,5 +35,5 @@ index 2948ec77c..7d2caaaff 100644
          return !(block instanceof BlockDoor) && block != Blocks.STANDING_SIGN && block != Blocks.LADDER && block != Blocks.REEDS ? (block.material == Material.PORTAL ? true : block.material.isSolid()) : true;
      }
 -- 
-2.50.1 (Apple Git-155)
+2.54.0 (Apple Git-157)
 

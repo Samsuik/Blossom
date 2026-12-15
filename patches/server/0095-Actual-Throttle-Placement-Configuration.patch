@@ -1,4 +1,4 @@
-From 0518f1ccd96fcc7d5cf9f27da52ae87c9059b380 Mon Sep 17 00:00:00 2001
+From 75f0401379f30427969f178e2ecab3bfa56b439e Mon Sep 17 00:00:00 2001
 From: Samsuik <40902469+Samsuik@users.noreply.github.com>
 Date: Tue, 18 Jul 2023 23:32:01 +0100
 Subject: [PATCH] Actual Throttle Placement Configuration
@@ -6,10 +6,10 @@ Subject: [PATCH] Actual Throttle Placement Configuration
 smh, paper
 
 diff --git a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-index 2a931039f..0abcf1945 100644
+index e8cf2d58d..f80c7b25a 100644
 --- a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
 +++ b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-@@ -559,4 +559,9 @@ public final class BlossomConfig {
+@@ -561,4 +561,9 @@ public final class BlossomConfig {
          chunkLoadingPlayersPerThread = getInt("chunk.loading.players-per-thread", 50);
      }
  
@@ -36,5 +36,5 @@ index b0d69085f..b0b36af55 100644
          // CraftBukkit start
          if (this.player.dead) return;
 -- 
-2.50.1 (Apple Git-155)
+2.54.0 (Apple Git-157)
 

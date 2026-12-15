@@ -1,14 +1,14 @@
-From 38fcdad3ba4ac725fa655cf9cc962bfe12257d3b Mon Sep 17 00:00:00 2001
+From b2f0e689121f0dee49604aee8e514bb5d2ff9287 Mon Sep 17 00:00:00 2001
 From: Samsuik <40902469+Samsuik@users.noreply.github.com>
 Date: Tue, 18 Jul 2023 22:04:29 +0100
 Subject: [PATCH] Configure Chunk Executor Threads
 
 
 diff --git a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-index 08efabb18..2a931039f 100644
+index 0f6a1dadf..e8cf2d58d 100644
 --- a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
 +++ b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-@@ -551,5 +551,12 @@ public final class BlossomConfig {
+@@ -553,5 +553,12 @@ public final class BlossomConfig {
          lavaCobbleThreshold = getInt("fluids.cobble-generation-threshold", -1);
          if (lavaCobbleThreshold < 0) lavaCobbleThreshold = Integer.MAX_VALUE;
      }
@@ -39,5 +39,5 @@ index 69e5da4c6..79cd50023 100644
      private static final AsynchronousExecutor<QueuedChunk, Chunk, Runnable, RuntimeException> instance = new AsynchronousExecutor<QueuedChunk, Chunk, Runnable, RuntimeException>(new ChunkIOProvider(), BASE_THREADS);
  
 -- 
-2.50.1 (Apple Git-155)
+2.54.0 (Apple Git-157)
 

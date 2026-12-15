@@ -1,14 +1,14 @@
-From 609e057300aaa4638d9aa71cbdab8dd58bd5ece3 Mon Sep 17 00:00:00 2001
+From 2f040fd1eaf1009361fdb8aec05b9b23cf322d42 Mon Sep 17 00:00:00 2001
 From: Samsuik <40902469+Samsuik@users.noreply.github.com>
 Date: Sat, 15 Jul 2023 14:31:04 +0100
 Subject: [PATCH] Ensure interacted block is visible
 
 
 diff --git a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-index ae5a4ca12..45b70c7ea 100644
+index 2946d9d4f..a43717c35 100644
 --- a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
 +++ b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-@@ -508,4 +508,9 @@ public final class BlossomConfig {
+@@ -510,4 +510,9 @@ public final class BlossomConfig {
          playerSuffocationTeleport = getBoolean("player.teleport-up-to-avoid-suffocation", false);
      }
  
@@ -71,5 +71,5 @@ index 2c9340ac7..faa1e98ed 100644
              }
  
 -- 
-2.50.1 (Apple Git-155)
+2.54.0 (Apple Git-157)
 

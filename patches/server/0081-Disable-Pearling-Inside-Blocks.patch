@@ -1,14 +1,14 @@
-From 85080ab3b8d66deb998c66425753869334bf376d Mon Sep 17 00:00:00 2001
+From 8ece60e7c7a119cbd42733c2c51f97e35b7beb00 Mon Sep 17 00:00:00 2001
 From: Samsuik <40902469+Samsuik@users.noreply.github.com>
 Date: Fri, 14 Jul 2023 18:18:33 +0100
 Subject: [PATCH] Disable Pearling Inside Blocks
 
 
 diff --git a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-index e64f8629c..9fa816715 100644
+index ceee76a25..8e20e9b9b 100644
 --- a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
 +++ b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-@@ -487,5 +487,10 @@ public final class BlossomConfig {
+@@ -489,5 +489,10 @@ public final class BlossomConfig {
      private static void DispenserRandomness() {
          dispenserRandomness = getBoolean("dispensers.items-selection-randomness", true);
      }
@@ -73,5 +73,5 @@ index 319c0bc6f..8a229f772 100644
          if (this.inUnloadedChunk && world.paperSpigotConfig.removeUnloadedEnderPearls) {
              this.die();
 -- 
-2.50.1 (Apple Git-155)
+2.54.0 (Apple Git-157)
 

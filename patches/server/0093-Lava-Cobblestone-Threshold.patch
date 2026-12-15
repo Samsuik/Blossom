@@ -1,4 +1,4 @@
-From ed8c8abd1b2e6747ecc0ee888bbc30f27bda8bfd Mon Sep 17 00:00:00 2001
+From 7c6549698acd1dffb8e0a7b07a4614a49440874a Mon Sep 17 00:00:00 2001
 From: Samsuik <40902469+Samsuik@users.noreply.github.com>
 Date: Tue, 18 Jul 2023 20:42:28 +0100
 Subject: [PATCH] Lava Cobblestone Threshold
@@ -8,10 +8,10 @@ Subject: [PATCH] Lava Cobblestone Threshold
 8 = cosmic
 
 diff --git a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-index a9c1c9cc6..08efabb18 100644
+index ccf522119..0f6a1dadf 100644
 --- a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
 +++ b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-@@ -545,4 +545,11 @@ public final class BlossomConfig {
+@@ -547,4 +547,11 @@ public final class BlossomConfig {
          waterProofRedstone = getBoolean("fluids.water-proof-redstone", true);
      }
  
@@ -37,5 +37,5 @@ index 190b5b7e6..058cf11b4 100644
                      this.fizz(world, blockposition);
                      return true;
 -- 
-2.50.1 (Apple Git-155)
+2.54.0 (Apple Git-157)
 

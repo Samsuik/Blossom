@@ -1,14 +1,14 @@
-From bf09a609e3da66bd90405779ef738a278d2699f5 Mon Sep 17 00:00:00 2001
+From ab231b1c4438af33c938e56ad11bee7f15194206 Mon Sep 17 00:00:00 2001
 From: Samsuik <kfian294ma4@gmail.com>
 Date: Wed, 7 Oct 2026 19:49:38 +0100
 Subject: [PATCH] Implement broken explosion math
 
 
 diff --git a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-index 0c7d2780d..ec8a1dbea 100644
+index 0281e3449..5fa5d01c6 100644
 --- a/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
 +++ b/src/main/java/me/samsuik/blossom/configuration/BlossomConfig.java
-@@ -575,4 +575,9 @@ public final class BlossomConfig {
+@@ -577,4 +577,9 @@ public final class BlossomConfig {
      private static void FixBowBoosting() {
          fixBowBoosting = getBoolean("player.fix-inconsistent-bow-boosting", false);
      }
@@ -44,5 +44,5 @@ index 73248ebea..ebf4fc2e3 100644
                      impactLivingEntity(entity, x, y, z, exposure, maxDistance);
                  } else {
 -- 
-2.50.1 (Apple Git-155)
+2.54.0 (Apple Git-157)
 
